@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --iccla-navy: #1f2b45;
+  --iccla-primary: #324264;
+  --iccla-gold: #c99b2e;
+  --iccla-gold-light: #f5ebd0;
+  --iccla-canvas: #f8f8f6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--iccla-canvas);
+    color: #1c2434;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+/* Custom utility classes for ICCLA visual identity */
+.bg-iccla-hero {
+  background-image:
+    linear-gradient(135deg, rgba(22, 32, 54, 0.88) 0%, rgba(36, 51, 82, 0.78) 55%, rgba(20, 28, 46, 0.92) 100%),
+    url('/assets/fora.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-iccla-navy-gradient {
+  background: linear-gradient(135deg, #273554 0%, #172136 100%);
+}
+
+.bg-iccla-gold-gradient {
+  background: linear-gradient(135deg, #d6ad3d 0%, #a97c15 100%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
