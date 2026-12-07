@@ -151,7 +151,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {activities.map((activity) => (
-              <ActivityCard key={activity.id} activity={activity} />
+              <ActivityCard key={activity.id} activity={activity} showPrice={false} />
             ))}
           </div>
         </div>

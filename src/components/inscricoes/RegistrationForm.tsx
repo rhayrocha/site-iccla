@@ -102,6 +102,12 @@ export function RegistrationForm({ activity }: RegistrationFormProps) {
           Se você já iniciou uma inscrição com este CPF nesta turma, seus dados serão recuperados
           sem gerar cobrança duplicada.
         </p>
+        {activity.requires_cpf_allowlist && (
+          <div className="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-[#1f2b45] font-medium">
+            <strong>Acesso restrito a participantes selecionados:</strong> apenas CPFs previamente
+            liberados pela secretaria da ICCLA podem concluir a inscrição nesta atividade.
+          </div>
+        )}
       </div>
 
       {/* Member vs Visitor selector */}

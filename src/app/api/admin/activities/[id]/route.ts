@@ -15,6 +15,7 @@ const updateActivitySchema = z.object({
   first_due_date: z.string().nullable(),
   monthly_due_day: z.number().int().min(1).max(28).nullable(),
   accepting_registrations: z.boolean(),
+  requires_cpf_allowlist: z.boolean().optional(),
   material_fee_enabled: z.boolean(),
   material_fee_label: z.string().trim().min(2),
   material_fee_cents: z.number().int().min(0).nullable(),
@@ -63,6 +64,9 @@ export async function PATCH(
         first_due_date: d.first_due_date || null,
         monthly_due_day: d.monthly_due_day,
         accepting_registrations: d.accepting_registrations,
+        ...(typeof d.requires_cpf_allowlist === 'boolean'
+          ? { requires_cpf_allowlist: d.requires_cpf_allowlist }
+          : {}),
         material_fee_enabled: d.material_fee_enabled,
         material_fee_label: d.material_fee_label,
         material_fee_cents: d.material_fee_cents,

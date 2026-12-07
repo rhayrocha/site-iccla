@@ -72,6 +72,26 @@ export async function POST(request: Request) {
       .neq('status', 'cancelled')
       .maybeSingle();
 
+    // 2b. If activity is restricted to selected participants, verify CPF allowlist before creating a new registration
+    if (activity.requires_cpf_allowlist && !existingRegData) {
+      const { data: allowedRow } = await supabase
+        .from('activity_allowed_cpfs')
+        .select('id')
+        .eq('activity_id', activity.id)
+        .eq('cohort_year', activity.cohort_year)
+        .eq('cpf_digits', cpfDigits)
+        .maybeSingle();
+
+      if (!allowedRow) {
+        return NextResponse.json(
+          {
+            error: `A inscrição em ${activity.short_title} (Turma ${activity.cohort_year}) é exclusiva para participantes selecionados. Este CPF não está liberado no momento — caso tenha sido convidado(a), entre em contato com a secretaria da ICCLA.`,
+          },
+          { status: 403 }
+        );
+      }
+    }
+
     let registration: Registration;
     let reusedExisting = false;
 

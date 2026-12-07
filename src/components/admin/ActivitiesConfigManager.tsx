@@ -16,6 +16,7 @@ function ActivityConfigCard({ activity }: { activity: Activity }) {
     activity.monthly_due_day ? String(activity.monthly_due_day) : ''
   );
   const [accepting, setAccepting] = useState(activity.accepting_registrations);
+  const [requiresAllowlist, setRequiresAllowlist] = useState(activity.requires_cpf_allowlist);
 
   // Apostila / Material Fee settings
   const [materialEnabled, setMaterialEnabled] = useState(activity.material_fee_enabled);
@@ -54,6 +55,7 @@ function ActivityConfigCard({ activity }: { activity: Activity }) {
           first_due_date: firstDueDate || null,
           monthly_due_day: monthlyDueDay ? Number(monthlyDueDay) : null,
           accepting_registrations: accepting,
+          requires_cpf_allowlist: requiresAllowlist,
           material_fee_enabled: materialEnabled,
           material_fee_label: materialLabel,
           material_fee_cents: parsedMatCents,
@@ -97,15 +99,26 @@ function ActivityConfigCard({ activity }: { activity: Activity }) {
           <h2 className="text-xl font-bold text-[#1f2b45]">{activity.title}</h2>
         </div>
 
-        <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={accepting}
-            onChange={(e) => setAccepting(e.target.checked)}
-            className="w-4 h-4 accent-[#1f2b45]"
-          />
-          Inscrições Abertas no Site
-        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={accepting}
+              onChange={(e) => setAccepting(e.target.checked)}
+              className="w-4 h-4 accent-[#1f2b45]"
+            />
+            Inscrições Abertas no Site
+          </label>
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#1f2b45] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={requiresAllowlist}
+              onChange={(e) => setRequiresAllowlist(e.target.checked)}
+              className="w-4 h-4 accent-[#1f2b45]"
+            />
+            Somente CPFs Liberados
+          </label>
+        </div>
       </div>
 
       {/* Cohort Year, Schedule & Due Dates */}

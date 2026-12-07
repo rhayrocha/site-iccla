@@ -10,6 +10,7 @@ import {
   Settings,
   ScanLine,
   Shield,
+  KeyRound,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -30,6 +31,7 @@ export function AdminShell({
     { href: '/painel', label: 'Inscritos', icon: Users },
     { href: '/painel/pagamentos', label: 'Pagamentos', icon: CreditCard },
     { href: '/painel/encontros', label: 'Encontros & Presenças', icon: CalendarCheck2 },
+    { href: '/painel/liberacoes', label: 'CPFs Liberados', icon: KeyRound },
     { href: '/painel/configuracoes', label: 'Turmas & Apostila', icon: Settings },
     { href: '/painel/portaria', label: 'Portaria / Scanner', icon: ScanLine },
     { href: '/painel/equipe', label: 'Equipe', icon: Shield },

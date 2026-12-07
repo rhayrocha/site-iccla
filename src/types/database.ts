@@ -37,6 +37,7 @@ export interface Activity {
   material_fee_note: string | null;
   is_active: boolean;
   accepting_registrations: boolean;
+  requires_cpf_allowlist: boolean;
   sort_order: number;
   created_at: string;
   updated_at: string;
@@ -148,4 +149,15 @@ export interface StaffProfile {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+}
+
+export interface ActivityAllowedCpf {
+  id: string;
+  activity_id: string;
+  cohort_year: number;
+  cpf_digits: string;
+  participant_name: string | null;
+  notes: string | null;
+  added_by: string | null;
+  created_at: string;
 }
